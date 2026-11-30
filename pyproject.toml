@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gold-trading-agent-xauusd"
+version = "1.0.0"
+description = "Research-grade Gold (XAUUSD) trading agent: triple-barrier labels, gradient-boosted signal model, HMM regime detector, meta-model, strict risk engine with an independent governor, walk-forward validation and an honest report card — paper trading only, pure NumPy."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Murtaza Mahboob" }]
+keywords = [
+    "gold-trading",
+    "xauusd",
+    "algorithmic-trading",
+    "triple-barrier",
+    "walk-forward",
+    "risk-management",
+    "paper-trading",
+    "python",
+    "numpy",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["numpy==1.26.4"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+goldtrader = "goldtrader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
